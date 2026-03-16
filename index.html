@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Nugget</title>
+    <style>
+        :root {
+            --primary: #ff4b2b;
+            --secondary: #ff416c;
+            --bg: #1a1a1a;
+            --text: #ffffff;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* Intro Screen */
+        #intro-screen {
+            padding: 40px;
+            max-width: 500px;
+        }
+
+        .heart { color: var(--secondary); font-size: 50px; }
+
+        button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        /* Game Screen (Hidden at first) */
+        #game-screen { display: none; }
+
+        .slot-machine {
+            background: #333;
+            padding: 30px;
+            border-radius: 15px;
+            border: 5px solid gold;
+        }
+
+        .slots {
+            display: flex;
+            gap: 10px;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            color: #000;
+        }
+
+        .slot { width: 80px; height: 100px; line-height: 100px; }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="heart">❤️</div>
+        <h1>Hey Nugget...</h1>
+        <p>I'm really sorry about yesterday. I hate it when we're not okay because I really care about you and you overall.</p>
+        <p>I made this for you to show I'm serious and I'll support you no matter what (and because I like coding lol also its just the first game on the mass im making so enjoy :)).</p>
+        <button onclick="startGame()">Press to Start</button>
+    </div>
+
+    <div id="game-screen">
+        <h1>Apology Slot Machine</h1>
+        <p>Get 3 in a row to accept my apology!</p>
+        <div class="slot-machine">
+            <div class="slots">
+                <div id="slot1" class="slot">❓</div>
+                <div id="slot2" class="slot">❓</div>
+                <div id="slot3" class="slot">❓</div>
+            </div>
+            <button id="spin-btn" onclick="spin()">SPIN!</button>
+        </div>
+        <h2 id="result-msg"></h2>
+    </div>
+
+    <script>
+        const emojis = ['🍗', '❤️', '✨', '✌️', '🎮'];
+        let spinCount = 0;
+
+        function startGame() {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'block';
+        }
+
+        function spin() {
+            const btn = document.getElementById('spin-btn');
+            btn.disabled = true;
+            
+            let s1 = document.getElementById('slot1');
+            let s2 = document.getElementById('slot2');
+            let s3 = document.getElementById('slot3');
+
+            spinCount++;
+
+            // We "rig" it so he wins on the 3rd spin
+            if (spinCount === 3) {
+                s1.innerHTML = '❤️';
+                s2.innerHTML = '❤️';
+                s3.innerHTML = '❤️';
+                document.getElementById('result-msg').innerHTML = "JACKPOT! We're good? 🍗😋";
+                btn.innerHTML = "Mission Accomplished";
+            } else {
+                s1.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                s2.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                s3.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                document.getElementById('result-msg').innerHTML = "Try again!";
+                setTimeout(() => { btn.disabled = false; }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
